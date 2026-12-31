@@ -6,7 +6,7 @@
 // and a crash restarts that wait.
 
 export const SERVERS = ['Server 1', 'Server 2', 'Server 3']
-export const TRAVEL_MS = 680
+export const TRAVEL_MS = 1200
 export const HEALTH_MS = 3000
 const BURST_EVERY_MS = 45
 const LOG_SIZE = 6

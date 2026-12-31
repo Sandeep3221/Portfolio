@@ -1,6 +1,6 @@
-import { Network, Users, Webhook } from 'lucide-react'
+import { ArrowLeftRight, Infinity as Loop, Network, Server, Users, Webhook } from 'lucide-react'
 
-const drawn = { structures: Network, rest: Webhook, lead: Users }
+const drawn = { structures: Network, rest: Webhook, lead: Users, vps: Server, cicd: Loop, socket: ArrowLeftRight }
 
 export default function TechIcon({ name }) {
   const Icon = drawn[name]

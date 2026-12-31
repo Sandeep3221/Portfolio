@@ -14,6 +14,7 @@ const SPOTS = {
 function paintSpots() {
   document.querySelectorAll('canvas[data-spot]').forEach((c) => {
     const ctx = c.getContext('2d')
+    if (!ctx) return // some privacy settings block canvas; the page works without
     const r = c.width / 2
     const g = ctx.createRadialGradient(r, r, 0, r, r, r)
     SPOTS[c.dataset.spot].forEach(([at, rgb, a]) => g.addColorStop(at, `rgb(${rgb} / ${a})`))

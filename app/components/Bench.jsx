@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { SERVERS } from '../lib/balancer'
 import { balancer, toggleServer, watchTraffic } from '../lib/clock'
 import { useStats, useTopology } from '../lib/useBalancer'
+import { createRequests } from '../lib/requests'
 
 const HINT = {
   up: 'Break',
@@ -29,9 +30,9 @@ export function Status() {
   const joining = at('joining')
   const out = at('out')
 
-  let text = 'This is a working load balancer. Tap a server to break it, and watch the light find another way.'
+  let text = 'A working load balancer. Tap a server to break it.'
   if (out.length === SERVERS.length) text = 'Every server is down, so every request gets a 503. Tap one to repair it.'
-  else if (failing.length) text = `${failing.join(' and ')} just broke. Requests sent there are lost until the next health check.`
+  else if (failing.length) text = `${failing.join(' and ')} just broke. Its requests are lost until the next health check.`
   else if (joining.length) text = `${joining.join(' and ')} ${joining.length > 1 ? 'are' : 'is'} repaired and will rejoin at the next health check.`
   else if (out.length === 1) text = `${out[0]} is out of rotation. The other two carry its traffic.`
   else if (out.length === 2) text = `${out.join(' and ')} are out. One server is carrying everything.`
@@ -50,17 +51,20 @@ export function Rush() {
   )
 }
 
+const LABELS = 9 // more than ever fit on screen at once
+
 export default function Bench() {
   const box = useRef(null)
   const canvas = useRef(null)
+  const layer = useRef(null)
   const optics = useRef(null)
   const topology = useTopology()
 
   useEffect(() => {
     const hero = box.current.closest('.hero')
     const panes = [...box.current.querySelectorAll('.pane')]
-    const node = box.current.querySelector('.node')
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const requests = reduced ? null : createRequests(layer.current, panes, balancer)
     let stop = null
     let gone = false
     let visible = true
@@ -71,7 +75,7 @@ export default function Bench() {
         const r = el.getBoundingClientRect()
         return [r.left - h.left + r.width / 2, r.top - h.top + r.height / 2, r.width / 2, r.height / 2]
       }
-      const [nx, ny] = mid(node)
+      const [nx, ny] = mid(layer.current)
       // On phones the light ends well above the bottom of the hero, so the
       // canvas does too.
       const foot = box.current.getBoundingClientRect().bottom - h.top + 180
@@ -79,7 +83,6 @@ export default function Bench() {
         width: h.width,
         height: h.width < 900 ? Math.min(h.height, foot) : h.height,
         node: [nx, ny],
-        source: h.width < 900 ? [nx + h.width * 0.52, -20] : [nx + h.width * 0.13, -20],
         panes: panes.map(mid),
         // The servers stop where the label under them begins.
         foot: panes[0].offsetHeight - panes[0].querySelector('.pane-name').offsetTop + 9,
@@ -88,7 +91,10 @@ export default function Bench() {
     }
 
     const sync = () => {
-      if (visible && !stop) stop = watchTraffic(reduced ? 900 : 430, (dt) => optics.current?.draw(dt))
+      if (visible && !stop) stop = watchTraffic(reduced ? 900 : 700, (dt) => {
+        requests?.draw()
+        optics.current?.draw(dt)
+      })
       if (!visible && stop) {
         stop()
         stop = null
@@ -99,7 +105,7 @@ export default function Bench() {
       try {
         const { createOptics } = await import('../lib/optics')
         if (gone) return
-        optics.current = createOptics({
+        const ready = await createOptics({
           canvas: canvas.current,
           measure,
           balancer,
@@ -110,6 +116,8 @@ export default function Bench() {
             hero.dataset.optics = 'off'
           },
         })
+        if (gone) return ready?.dispose()
+        optics.current = ready
       } catch (error) {
         console.error(error)
       }
@@ -120,7 +128,10 @@ export default function Bench() {
 
     const el = canvas.current
     el.addEventListener('webglcontextrestored', start)
-    const size = new ResizeObserver(() => optics.current?.layout())
+    const size = new ResizeObserver(() => {
+      requests?.layout()
+      optics.current?.layout()
+    })
     size.observe(hero)
     size.observe(box.current)
     const seen = new IntersectionObserver(([e]) => {
@@ -154,7 +165,13 @@ export default function Bench() {
     <>
       <canvas ref={canvas} className="optics" aria-hidden="true" />
       <div ref={box} className="bench" role="group" aria-label="Load balancer servers">
-        <span className="node" aria-hidden="true" />
+        <div ref={layer} className="requests" aria-hidden="true">
+          {Array.from({ length: LABELS }, (_, i) => (
+            <span key={i} className="request">
+              <i>GET</i> <b />
+            </span>
+          ))}
+        </div>
         {topology.map((state, i) => (
           <button key={i} type="button" className="pane" data-state={state} aria-label={`${HINT[state]} ${SERVERS[i]}`} onClick={tap(i)}>
             <span className="pane-name">{SERVERS[i]}</span>

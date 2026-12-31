@@ -29,24 +29,21 @@ export const sections = [
 export const about = {
   title: 'I care about what happens after you press the button.',
   journey: [
-    "I'm a computer science student at Haldia Institute of Technology, and a Full Stack Web Developer & Operations Executive Intern at SH1ELD Tech, where I build software for tourism and hospitality businesses.",
-    'What pulls me in is the part nobody sees. How a request finds the right server. What happens when that server dies. How you spot someone who should not be there. The best way I know to understand these things is to build them, so I wrote a load balancer, a file transfer that skips the server completely, and a honeypot that records whoever tries to break in.',
-    "Right now I'm sharpening my data structures and algorithms, and learning how large systems stay up while parts of them fail.",
+    "I'm a computer science student at Haldia Institute of Technology, and a full stack developer.",
+    'How does a request find the right server? What happens when that server dies? I like questions like these, so I build the answers.',
   ],
-  stats: [
-    { value: '8.3', label: 'CGPA, B.Tech in Computer Science' },
-    { value: '6', label: 'Projects on this page, five of them live' },
-    { value: '2+', label: 'Leadership roles' },
-    { value: 'Intern', label: 'Full stack developer at SH1ELD Tech' },
-  ],
-  strengths: [
-    { title: 'Backend Development', desc: 'Servers and services that stay easy to read as they grow.' },
-    { title: 'API Design', desc: 'Clear routes, honest errors and no surprises for whoever calls them.' },
-    { title: 'Authentication & Security', desc: 'Sign-in, sessions and access rules, with safe defaults from the first day.' },
-    { title: 'System Design', desc: 'Load balancing, health checks and failover, learned by building them.' },
-    { title: 'Deployment & DevOps', desc: 'Getting code from my laptop to a live address, and keeping it there.' },
-    { title: 'Problem Solving', desc: 'Data structures and algorithms, put to work on real problems.' },
-  ],
+  stats: { cgpa: 8.3, projects: 6, leadership: '2+' },
+  // The way a feature travels, from first sketch to running server.
+  pipeline: {
+    title: 'I take an idea all the way to production.',
+    stages: [
+      { title: 'Design', items: ['System design', 'API design', 'Database models'] },
+      { title: 'Build', items: ['React and Next.js', 'Node.js backends', 'Problem solving, DSA'] },
+      { title: 'Secure', items: ['Sign-in and sessions', 'Access rules', 'Safe defaults'] },
+      { title: 'Ship', items: ['CI/CD pipelines', 'Git workflows', 'Automated deploys'] },
+      { title: 'Run', items: ['AWS and VPS hosting', 'Health checks', 'Failover and recovery'] },
+    ],
+  },
 }
 
 // `icon` is a symbol in public/tech.svg, or a name in components/TechIcon.jsx.
@@ -82,28 +79,72 @@ export const skillGroups = [
     ],
   },
   {
-    title: 'Tools & Other',
+    title: 'Cloud & DevOps',
     skills: [
+      { name: 'AWS', icon: 'aws', color: '#ff9d2e' },
+      { name: 'VPS', icon: 'vps', color: '#8ec5ff' },
+      { name: 'CI/CD', icon: 'cicd', color: '#8ee3c8' },
+      { name: 'Vercel', icon: 'vercel', color: '#ffffff' },
       { name: 'Git', icon: 'git', color: '#f4683f' },
+    ],
+  },
+  {
+    title: 'APIs & Other',
+    skills: [
       { name: 'RESTful APIs', icon: 'rest', color: '#ffc27a' },
       { name: 'GraphQL', icon: 'graphql', color: '#f04fb6' },
-      { name: 'AWS Basic', icon: 'aws', color: '#ff9d2e' },
+      { name: 'WebSocket', icon: 'socket', color: '#b9a8ff' },
+      { name: 'WebRTC', icon: 'webrtc', color: '#7db4ff' },
       { name: 'Tech Leadership', icon: 'lead', color: '#e8e6df' },
     ],
   },
 ]
 
+// A company can hold several roles, newest first.
 export const experiences = [
   {
-    title: 'Full Stack Developer Intern',
     company: 'SH1ELD Tech Infosec Solutions',
-    location: 'Sikkim, Remote',
-    period: 'July 2026 - Present',
-    summary: 'I build for businesses that depend on people finding them, trusting them and booking.',
-    description: [
-      'Full-stack web applications on the MERN stack for tourism and hospitality businesses.',
-      'React frontends that feel right on any screen, with the APIs and MongoDB databases behind them.',
-      'Work with the team and with clients, from what they need to something secure and running in production.',
+    place: 'Sikkim',
+    logo: '/logos/sh1eld-tech.webp',
+    roles: [
+      {
+        title: 'Software Development Engineer',
+        period: 'Nov 2026 - Present',
+        type: 'Full-time, Hybrid',
+        points: [
+          'Developing ERP solutions for the tourism sector',
+          'Building CRM systems for streamlined business operations',
+          'Working on backend development, system architecture and integrations',
+        ],
+      },
+      {
+        title: 'Full-Stack Developer',
+        period: 'Jul 2026 - Nov 2026',
+        type: 'Internship, Remote',
+        points: [
+          'Developed and delivered frontend solutions for clients',
+          'Built responsive and user-friendly interfaces',
+          'Handled operational coordination and project delivery',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'Studio 1947',
+    place: 'Mirik, West Bengal',
+    logo: '/logos/studio-1947.svg',
+    roles: [
+      {
+        title: 'Software Engineer, DevOps & Infrastructure',
+        period: 'Jan 2027 - Present',
+        type: 'Remote',
+        points: [
+          'Managing VPS infrastructure, server deployments and maintenance',
+          'Building and maintaining CI/CD pipelines using GitHub Actions',
+          'Developing and maintaining Supabase backends',
+          'Handling application deployment, infrastructure reliability and security',
+        ],
+      },
     ],
   },
 ]
@@ -114,9 +155,9 @@ export const projects = [
     slug: 'load-balancer',
     lead: 'One server goes down. Nobody notices.',
     description: [
-      'Written from scratch in Node.js. Round robin gives every server its turn.',
-      'Health checks find servers that stopped answering and take them out of rotation.',
-      'A server that recovers goes back to work on its own.',
+      'Round robin, written from scratch',
+      'Health checks with automatic failover',
+      'Recovered servers rejoin on their own',
     ],
     tech: ['Node.js', 'System Design', 'Networking'],
     github: 'https://github.com/Sandeep3221/LoadBalancer',
@@ -126,9 +167,9 @@ export const projects = [
     slug: 'homestays',
     lead: 'Find a homestay, book it, pay for it.',
     description: [
-      'A complete reservation platform with secure sign-in.',
-      'Online bookings paid through Razorpay.',
-      'Search and filters on MongoDB that show which rooms are free right now.',
+      'Secure sign-in and bookings',
+      'Payments through Razorpay',
+      'Live room search on MongoDB',
     ],
     tech: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Razorpay'],
     liveDemo: 'https://homestay-reservation.vercel.app/',
@@ -140,9 +181,9 @@ export const projects = [
     slug: 'p2p',
     lead: 'Your file goes straight to the other device.',
     description: [
-      'Browser to browser over WebRTC. Nothing is ever uploaded.',
-      'Encrypted on the way, then checked with SHA-256 so you know it arrived intact.',
-      'WebSockets introduce the two devices, then step aside.',
+      'Browser to browser over WebRTC',
+      'Encrypted, and nothing is uploaded',
+      'Every file verified with SHA-256',
     ],
     tech: ['React.js', 'WebRTC', 'WebSocket', 'Node.js', 'Express.js', 'SHA-256'],
     liveDemo: 'https://p2-p-file-transfer-sigma.vercel.app/',
@@ -152,11 +193,11 @@ export const projects = [
   {
     title: 'Support AI',
     slug: 'support-ai',
-    lead: 'Support chat that answers from your own knowledge base.',
+    lead: 'Support chat that knows your business.',
     description: [
-      'Replies come from what you teach it about your business.',
-      'Sign-in and sessions handled by Scalekit.',
-      'Real-time chat that takes routine questions off your team.',
+      'Answers from your own knowledge base',
+      'Scalekit sign-in and sessions',
+      'Replies in real time',
     ],
     tech: ['Next.js', 'Scalekit', 'Gemini AI'],
     liveDemo: 'https://support-ai-orcin.vercel.app/',
@@ -168,9 +209,9 @@ export const projects = [
     slug: 'keyshift',
     lead: 'A typing test with nothing in the way.',
     description: [
-      'Speed and accuracy update while you type.',
-      'Charts show how your speed changes over time.',
-      'State runs on Zustand. Made for a real keyboard.',
+      'Live speed and accuracy',
+      'Charts of your progress',
+      'Zustand state, made for desktop',
     ],
     tech: ['React.js', 'TypeScript', 'Tailwind CSS', 'Zustand'],
     liveDemo: 'https://keyshift-snowy.vercel.app/',
@@ -182,9 +223,9 @@ export const projects = [
     slug: 'honeypot',
     lead: 'A trap for people looking for a way in.',
     description: [
-      'Catches suspicious web requests and logs them as they happen.',
-      'A private dashboard shows live attacks and the patterns behind them.',
-      'Every entry records the IP address, location and browser that came knocking.',
+      'Logs suspicious requests as they happen',
+      'Private dashboard of live attacks',
+      'IP, location and browser of every visitor',
     ],
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Security'],
     liveDemo: 'https://honey-pot-mu.vercel.app/',
@@ -195,5 +236,5 @@ export const projects = [
 
 export const contact = {
   title: 'Have something in mind?',
-  text: "I'm open to internships, projects, or just a good conversation about technology. Write to me and I'll get back to you.",
+  text: 'Open to projects, collaborations and a good conversation about technology.',
 }

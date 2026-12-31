@@ -5,24 +5,39 @@ export default function Experience() {
   return (
     <section id="experience" className="experience wrap">
       <h2>Where I work</h2>
-      {experiences.map((job) => (
-        <Glass as="article" key={job.title} className="job">
-          <header>
-            <p className="job-period">{job.period}</p>
-            <h3>{job.title}</h3>
-            <p className="job-company">{job.company}</p>
-            <p className="job-place">{job.location}</p>
-          </header>
-          <div>
-            <p className="lead">{job.summary}</p>
-            <ul className="points">
-              {job.description.map((d) => (
-                <li key={d}>{d}</li>
+      <div className="jobs">
+        {experiences.map((job) => (
+          <Glass as="article" key={job.company} className="job">
+            <header>
+              <span className="job-logo">
+                <img src={job.logo} alt="" width={64} height={64} loading="lazy" decoding="async" />
+              </span>
+              <div>
+                <h3>{job.company}</h3>
+                <p>{job.place}</p>
+              </div>
+            </header>
+            <ol className="roles">
+              {job.roles.map((role) => (
+                <li key={role.title}>
+                  <div className="role-head">
+                    <h4>{role.title}</h4>
+                    <p>
+                      <span>{role.period}</span>
+                      <span>{role.type}</span>
+                    </p>
+                  </div>
+                  <ul className="points">
+                    {role.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </li>
               ))}
-            </ul>
-          </div>
-        </Glass>
-      ))}
+            </ol>
+          </Glass>
+        ))}
+      </div>
     </section>
   )
 }
