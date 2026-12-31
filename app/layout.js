@@ -1,13 +1,13 @@
-import { Inter } from "next/font/google"
 import "./globals.css"
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-})
+// Preloaded here because a static export has no response headers to do it.
+const font = "/fonts/wix-madefor-display.woff2"
+
+const title = "Sandeep Adhikari - Full Stack Developer"
 
 export const metadata = {
-  title: "Sandeep Adhikari - Full Stack Developer",
+  metadataBase: new URL("https://www.sandeepadhikari.me"),
+  title,
   description:
     "Full Stack Web Developer skilled in React, Next.js, Node.js, MongoDB, and modern web technologies. Building scalable, production-ready applications.",
   keywords: [
@@ -32,7 +32,7 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: "Sandeep Adhikari - Full Stack Developer",
+    title,
     description:
       "Full Stack Web Developer building modern, responsive web applications with React, Node.js, and MongoDB.",
     type: "website",
@@ -40,7 +40,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sandeep Adhikari - Full Stack Developer",
+    title,
     description:
       "Full Stack Web Developer building modern, responsive web applications.",
   },
@@ -50,13 +50,17 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#000000",
+  viewportFit: "cover",
+  themeColor: "#0b0c0e",
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body className={`${inter.className} antialiased`}>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preload" href={font} as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body>{children}</body>
     </html>
   )
 }
